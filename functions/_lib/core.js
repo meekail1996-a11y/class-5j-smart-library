@@ -171,7 +171,7 @@ async function timingSafeEqualText(a, b) {
   return diff === 0;
 }
 
-export async function hashPassword(password, iterations = 600000) {
+export async function hashPassword(password, iterations = 100000) {
   const salt = crypto.getRandomValues(new Uint8Array(16));
   const key = await crypto.subtle.importKey('raw', encoder.encode(password), 'PBKDF2', false, ['deriveBits']);
   const bits = await crypto.subtle.deriveBits(
@@ -235,7 +235,7 @@ export function filterVideos(videos, query = {}) {
   });
 }
 
-export function createApi({ store, env = {}, now = () => Date.now(), passwordIterations = 600000 }) {
+export function createApi({ store, env = {}, now = () => Date.now(), passwordIterations = 100000 }) {
   const sessionMs = 12 * 60 * 60 * 1000;
 
   async function requireTeacher(request) {
