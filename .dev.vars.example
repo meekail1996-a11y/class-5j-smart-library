@@ -1,0 +1,2 @@
+# فقط برای توسعه محلی. فایل واقعی .dev.vars را هرگز commit نکنید.
+TEACHER_SETUP_SECRET=replace-with-a-long-random-owner-secret

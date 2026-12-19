@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>کتابخانه هوشمند آموزشی | پنجم ج</title>
+  <meta name="description" content="کتابخانه هوشمند آموزشی مدرسه مرحوم عرب احمدی، کلاس پنجم ج">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">مدرسه مرحوم عرب احمدی</p>
+      <h1>کتابخانه هوشمند آموزشی</h1>
+      <p>کلاس پنجم ج · معلم: بشاورد</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="toolbar" aria-label="جست‌وجو و فیلتر ویدیوها">
+      <label>جست‌وجو
+        <input id="search" type="search" placeholder="مثلاً علوم تجربي، فصل ۱، بدن انسان">
+      </label>
+      <label>درس
+        <select id="subject"><option value="">همه درس‌ها</option></select>
+      </label>
+      <label>پایه
+        <select id="grade"><option value="">همه پایه‌ها</option><option>پایه پنجم</option></select>
+      </label>
+      <label>فصل
+        <select id="chapter"><option value="">همه فصل‌ها</option></select>
+      </label>
+      <label>شماره درس
+        <select id="lesson"><option value="">همه درس‌ها</option></select>
+      </label>
+      <button id="clear" type="button">پاک‌کردن فیلترها</button>
+    </section>
+    <p id="status" class="status" role="status">در حال دریافت ویدیوها…</p>
+    <section id="videos" class="grid" aria-live="polite"></section>
+  </main>
+  <dialog id="playerDialog" class="player-dialog">
+    <button id="closePlayer" class="close" type="button" aria-label="بستن پخش‌کننده">×</button>
+    <h2 id="playerTitle"></h2>
+    <div id="player" class="player"></div>
+    <p id="playerDescription"></p>
+    <a id="originalLink" target="_blank" rel="noopener noreferrer">بازکردن در صفحه اصلی منبع</a>
+  </dialog>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
