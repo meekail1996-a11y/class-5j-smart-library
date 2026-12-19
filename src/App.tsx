@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
 import seedVideos from "../data/videos.json";
 
 type Video = {
@@ -62,7 +62,7 @@ function getPlayerDetails(url: string) {
       return { kind: "embed" as const, url: `https://www.youtube-nocookie.com/embed/${parsed.pathname.slice(1)}` };
     }
     if (host.endsWith("youtube.com")) {
-      const id = parsed.searchParams.get("v") || parsed.pathname.match(/\/embed\/([^/?]+)/)?.[1];
+      const id = parsed.searchParams.get("v") || parsed.pathname.match(/\/(?:embed|shorts)\/([^/?]+)/)?.[1];
       if (id) return { kind: "embed" as const, url: `https://www.youtube-nocookie.com/embed/${id}` };
     }
     if (host.endsWith("aparat.com")) {
@@ -74,7 +74,7 @@ function getPlayerDetails(url: string) {
       if (match) return { kind: "embed" as const, url: `https://player.vimeo.com/video/${match[1]}` };
     }
     if (host.endsWith("dailymotion.com") || host === "dai.ly") {
-      match = parsed.pathname.match(/(?:video|\/)([a-zA-Z0-9]+)/);
+      match = parsed.pathname.match(/\/video\/([^_/?]+)/) || (host === "dai.ly" ? parsed.pathname.match(/^\/([^/?]+)/) : null);
       if (match) return { kind: "embed" as const, url: `https://www.dailymotion.com/embed/video/${match[1]}` };
     }
     if (host === "drive.google.com") {
@@ -157,7 +157,7 @@ export default function App() {
     setLesson("همه درس‌ها");
   };
 
-  const addVideo = (event: React.FormEvent<HTMLFormElement>) => {
+  const addVideo = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setFormError("");
     const cleanUrl = draft.videoUrl.trim();
