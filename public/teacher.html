@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>پنل معلم | کتابخانه هوشمند آموزشی</title>
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="hero compact">
+    <div class="wrap">
+      <p class="eyebrow">مدرسه مرحوم عرب احمدی · کلاس پنجم ج</p>
+      <h1>پنل معلم</h1>
+      <p>کتابخانه هوشمند آموزشی · معلم: بشاورد</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <p id="message" class="status" role="alert"></p>
+
+    <section id="setupPanel" class="panel" hidden>
+      <h2>تنظیم نخستین رمز معلم</h2>
+      <p>کلید راه‌اندازی مالک را که در Secretهای Cloudflare تنظیم کرده‌اید وارد کنید. این کلید در کد سایت ذخیره نمی‌شود.</p>
+      <form id="setupForm" class="form">
+        <label>کلید راه‌اندازی مالک<input name="setupSecret" type="password" autocomplete="off" required></label>
+        <label>رمز جدید معلم<input name="password" type="password" minlength="10" autocomplete="new-password" required></label>
+        <button type="submit">تنظیم رمز و ورود</button>
+      </form>
+    </section>
+
+    <section id="loginPanel" class="panel" hidden>
+      <h2>ورود معلم</h2>
+      <form id="loginForm" class="form">
+        <label>رمز معلم<input name="password" type="password" autocomplete="current-password" required></label>
+        <button type="submit">ورود</button>
+      </form>
+    </section>
+
+    <section id="adminPanel" hidden>
+      <div class="actions">
+        <button id="newVideo" type="button">افزودن ویدیوی جدید</button>
+        <button id="exportBackup" type="button">دریافت پشتیبان</button>
+        <label class="file-button">بازیابی پشتیبان<input id="importBackup" type="file" accept="application/json,.json"></label>
+        <button id="logout" type="button">خروج امن</button>
+      </div>
+
+      <form id="videoForm" class="panel form" hidden>
+        <h2 id="formTitle">افزودن ویدیو</h2>
+        <input name="id" type="hidden">
+        <label>عنوان ویدیو<input name="title" maxlength="160" required></label>
+        <div class="form-grid">
+          <label>پایه<select name="grade"><option>پایه پنجم</option></select></label>
+          <label>درس<select name="subject" required></select></label>
+          <label>شماره فصل<select name="chapterNumber"></select></label>
+          <label>عنوان فصل<input name="chapterTitle" maxlength="100"></label>
+          <label>شماره درس<select name="lessonNumber"></select></label>
+          <label>عنوان درس<input name="lessonTitle" maxlength="100"></label>
+        </div>
+        <label>لینک ویدیو<input name="videoUrl" type="url" dir="ltr" placeholder="https://www.aparat.com/v/..." required></label>
+        <label>لینک تصویر کاور<input name="thumbnailUrl" type="url" dir="ltr" placeholder="اختیاری"></label>
+        <label>توضیحات<textarea name="description" maxlength="600" rows="3"></textarea></label>
+        <div class="actions">
+          <button type="submit">ذخیره ویدیو</button>
+          <button id="cancelForm" type="button" class="secondary">انصراف</button>
+        </div>
+      </form>
+
+      <section class="panel">
+        <h2>ویدیوهای ثبت‌شده</h2>
+        <div id="adminVideos" class="admin-list"></div>
+      </section>
+
+      <section class="panel">
+        <h2>تغییر رمز معلم</h2>
+        <form id="changePasswordForm" class="form">
+          <label>رمز فعلی<input name="currentPassword" type="password" autocomplete="current-password" required></label>
+          <label>رمز جدید<input name="newPassword" type="password" minlength="10" autocomplete="new-password" required></label>
+          <button type="submit">تغییر رمز</button>
+        </form>
+      </section>
+    </section>
+  </main>
+  <script type="module" src="/teacher.js"></script>
+</body>
+</html>
