@@ -6,7 +6,7 @@ pages_build_output_dir = "public"
 [[d1_databases]]
 binding = "DB"
 database_name = "class-5-j-smart-library"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "7edf3dc3-df34-41e1-b4a4-b99bbdf31c68"
 migrations_dir = "migrations"
 
 # TEACHER_SETUP_SECRET را هرگز اینجا ننویسید.
